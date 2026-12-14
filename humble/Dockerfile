@@ -165,3 +165,9 @@ WORKDIR /home/ubuntu
 
 ENV USER ubuntu
 ENV PASSWD ubuntu
+
+# VSCode の「Attach to Running Container」でアタッチ先ユーザーを ubuntu にする。
+# コンテナ自体は entrypoint.sh でのユーザー作成・supervisor 起動に root が必要なため
+# root 起動のままだが、Dev Containers 拡張はこのラベルを読み、アタッチ時のターミナルや
+# VSCode Server を ubuntu として動かす。USER 命令を使わないのは起動を root に保つため。
+LABEL devcontainer.metadata='[{"remoteUser":"ubuntu","workspaceFolder":"/home/ubuntu"}]'
